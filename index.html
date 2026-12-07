@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f8">
+  <meta name="description" content="A practical first-pass accessibility toolkit for designers and developers.">
+  <title>UX Access Toolkit</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="UX Access Toolkit home">
+      <span class="brand-mark" aria-hidden="true">UX</span>
+      <span>access<span class="brand-muted">kit</span></span>
+    </a>
+    <span class="header-note">A practical accessibility workspace</span>
+  </header>
+
+  <main id="main" class="layout">
+    <section class="intro">
+      <p class="eyebrow">DESIGN BETTER. INCLUDE EVERYONE.</p>
+      <h1>Small checks.<br><span>More accessible</span> interfaces.</h1>
+      <p class="intro-copy">A focused workspace for checking colour contrast and reviewing the details that make digital products easier to use.</p>
+      <div class="intro-meta"><span class="status-dot"></span> Runs locally in your browser <span class="meta-divider">·</span> No sign-up required</div>
+    </section>
+
+    <section class="panel contrast-panel" aria-labelledby="contrast-heading">
+      <div class="section-heading">
+        <div><p class="eyebrow">01 / COLOUR</p><h2 id="contrast-heading">Contrast checker</h2></div>
+        <span class="tag">WCAG 2.2</span>
+      </div>
+      <p class="section-copy">Choose text and background colours. The ratio and guidance update as you make changes.</p>
+
+      <div class="colour-controls">
+        <div class="field">
+          <label for="foreground">Text colour</label>
+          <div class="colour-input"><input id="foreground" type="color" value="#172033"><output id="foreground-value" for="foreground">#172033</output></div>
+        </div>
+        <button class="swap-button" id="swap-colours" type="button" aria-label="Swap text and background colours" title="Swap colours">⇄</button>
+        <div class="field">
+          <label for="background">Background colour</label>
+          <div class="colour-input"><input id="background" type="color" value="#FFFFFF"><output id="background-value" for="background">#FFFFFF</output></div>
+        </div>
+      </div>
+
+      <div class="preview" id="preview">
+        <span class="preview-kicker">LIVE PREVIEW</span>
+        <p class="preview-large">Design for <strong>everyone.</strong></p>
+        <p class="preview-small">Readable interfaces make a meaningful difference.</p>
+        <span class="preview-button">Example button</span>
+      </div>
+
+      <div class="results" aria-live="polite" aria-atomic="true">
+        <div class="ratio-block"><span class="result-label">CONTRAST RATIO</span><strong id="ratio">16.10:1</strong><span id="ratio-summary">Strong contrast</span></div>
+        <div class="result-grid">
+          <div class="result-item"><span>Normal text · AA</span><strong id="normal-aa" class="pass">Pass</strong></div>
+          <div class="result-item"><span>Large text · AA</span><strong id="large-aa" class="pass">Pass</strong></div>
+          <div class="result-item"><span>Normal text · AAA</span><strong id="normal-aaa" class="pass">Pass</strong></div>
+          <div class="result-item"><span>Large text · AAA</span><strong id="large-aaa" class="pass">Pass</strong></div>
+        </div>
+      </div>
+      <p class="fine-print">WCAG thresholds: AA is 4.5:1 for normal text and 3:1 for large text; AAA is 7:1 for normal text and 4.5:1 for large text. Large text is at least 18 pt regular or 14 pt bold.</p>
+    </section>
+
+    <section class="panel checklist-panel" aria-labelledby="checklist-heading">
+      <div class="section-heading">
+        <div><p class="eyebrow">02 / INTERACTION</p><h2 id="checklist-heading">Quick accessibility review</h2></div>
+        <span class="tag">Manual checks</span>
+      </div>
+      <p class="section-copy">Use this checklist while reviewing a screen or prototype. Mark an item only after you have tested it.</p>
+      <div class="progress-row"><span id="progress-label">0 of 8 reviewed</span><span id="progress-percent">0%</span></div>
+      <div class="progress-track" role="progressbar" aria-label="Checklist progress" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" id="progress-bar"><span id="progress-fill"></span></div>
+      <ul class="checklist" id="checklist">
+        <li><label><input type="checkbox"><span><strong>Keyboard access</strong><small>Can you reach and operate all interactive controls using Tab, Shift+Tab, Enter, and Space?</small></span></label></li>
+        <li><label><input type="checkbox"><span><strong>Visible focus</strong><small>Is the current keyboard focus clearly visible and not hidden behind other content?</small></span></label></li>
+        <li><label><input type="checkbox"><span><strong>Labels and instructions</strong><small>Do form fields have clear, programmatic labels and helpful error instructions?</small></span></label></li>
+        <li><label><input type="checkbox"><span><strong>Heading structure</strong><small>Do headings describe the page and follow a meaningful hierarchy?</small></span></label></li>
+        <li><label><input type="checkbox"><span><strong>Images and alternatives</strong><small>Do informative images have useful text alternatives, and are decorative images ignored by assistive technology?</small></span></label></li>
+        <li><label><input type="checkbox"><span><strong>Meaning beyond colour</strong><small>Is information also communicated through text, shape, pattern, or another visual cue?</small></span></label></li>
+        <li><label><input type="checkbox"><span><strong>Motion and animation</strong><small>Can users reduce or stop non-essential motion? Does the experience respect reduced-motion preferences?</small></span></label></li>
+        <li><label><input type="checkbox"><span><strong>Zoom and reflow</strong><small>At 200% zoom and narrow viewport widths, can users read and operate the interface without unnecessary horizontal scrolling?</small></span></label></li>
+      </ul>
+      <div class="checklist-actions"><button id="reset-checklist" class="text-button" type="button">Reset checklist</button><span id="checklist-status" class="helper-text">Your checks stay in this page only.</span></div>
+    </section>
+
+    <aside class="note"><strong>Keep in mind</strong><p>This is a learning aid, not an automated WCAG certification. A passing colour ratio does not guarantee an accessible interface. Combine these checks with semantic HTML, keyboard testing, assistive technology, and feedback from people with disabilities.</p></aside>
+  </main>
+
+  <footer class="site-footer"><span>UX Access Toolkit <span class="brand-muted">· Open-source learning project</span></span><a href="https://github.com/Realu3ay/ux-access-toolkit">View source on GitHub ↗</a></footer>
+</body>
+</html>
